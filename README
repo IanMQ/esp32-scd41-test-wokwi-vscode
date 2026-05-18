@@ -1,0 +1,84 @@
+# 🚀 Guía rápida: Wokwi + PlatformIO en VS Code
+
+> Manual práctico para simular proyectos de hardware directamente en VS Code.
+
+## 📦 Requisitos previos
+
+Antes de empezar, asegúrate de tener instalado lo siguiente:
+
+1. **[PlatformIO Core](https://docs.platformio.org/en/latest/core/installation/index.html)**  
+   Necesario para gestionar el proyecto y sus dependencias.
+
+2. **Extensión: PlatformIO IDE**  
+   Facilita tareas como instalar librerías, compilar y subir código.
+
+3. **Extensión: Wokwi Simulator**  
+   Proporciona la vista interactiva similar a la que ves en la web de Wokwi.
+
+4. **Wokwi CLI**  
+   Herramienta de línea de comandos para generar y compilar archivos base.
+
+## 🧱 Inicializar un proyecto con Wokwi
+
+Abre una nueva ventana de VS Code y ve a la extensión de **PlatformIO IDE**.
+
+1. **Create new project** → **+ New Project**
+2. Elige el nombre que quieras.
+3. Selecciona el board.  
+   *Este proyecto fue probado con **DOIT ESP32 DEVKIT V1**.*
+4. **Framework:** Arduino.
+5. En **Location**, desmarca la casilla y elige dónde guardar el proyecto.
+
+Con esto ya tienes la base de PlatformIO para el proyecto.
+
+Ahora ejecuta:
+
+    wokwi-cli init
+
+Te pedirá seleccionar el board. Elige `ESP32 devkit` (o el que necesites).  
+Luego te pedirá dos paths (para `firmware.bin` y `firmware.elf`). Como ya creamos la base con PlatformIO, debería autocompletarse solo. Listo.
+
+Esto generará dos archivos base:
+
+- `diagram.json` → define los componentes del circuito.
+- `wokwi.toml` → configuración del simulador.
+
+Con esto tendrías la base para usar cualquier proyecto de Wokwi.  
+Más adelante puedes agregar otros componentes manualmente.
+
+> 📌 **Nota:**  
+> El archivo `main.cpp` cumple la misma función que tenía `sketch.ino` cuando trabajábamos en la web de Wokwi.
+
+## 🧠 Compilar un chip personalizado
+
+Si necesitas usar un chip custom, primero asegúrate de tener en la raíz tu archivo `TUCHIP.chip.c`.  
+Luego usa el siguiente comando:
+
+    wokwi-cli chip compile TUCHIP.chip.c -o TUCHIP.chip.wasm
+
+👉 Reemplaza `TUCHIP` por el nombre que uses.  
+El resto de la instrucción mantenla igual.
+
+Luego, crea la carpeta `/chips` en la raíz de tu proyecto y dentro coloca:
+
+- `TUCHIP.chip.wasm`
+- `TUCHIP.chip.json`
+
+De esta forma Wokwi podrá reconocer y emular tu chip personalizado.
+
+## 🔨 Compilar el proyecto
+
+Para compilar el proyecto tienes dos opciones:
+
+- **Por comandos:**  
+    pio run
+
+- **Con la extensión PlatformIO:**  
+  Usa el botón **Build** que aparece en la **barra de estado** (abajo de la ventana de VS Code).
+
+Luego lo ejecutas desde `diagram.json`. Gracias a la extensión de Wokwi, este archivo actúa como visor interactivo del contenido. Si quieres editar el JSON, ábrelo con un editor de texto para poder modificarlo igual que en la página de Wokwi.
+
+## 📚 Documentación útil
+
+- [Comenzar con Wokwi en VS Code](https://docs.wokwi.com/vscode/getting-started)  
+- [Instalación de Wokwi CLI](https://docs.wokwi.com/wokwi-ci/cli-installation)
